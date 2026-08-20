@@ -1,0 +1,6 @@
+{
+  "name": "InventoryTrack",
+  "description": "Real-time inventory management, stock tracking, and supplier logistics powered by Firebase and Google Maps data.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

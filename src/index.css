@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-space: 'Space Grotesk', -apple-system, sans-serif;
+    --font-inter: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    
+    --ink: #14213D;
+    --ink-2: #1D2E52;
+    --paper: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E7E5DE;
+    --slate: #5B6472;
+    --slate-light: #8A93A3;
+    --amber: #E8A33D;
+    --amber-bg: #FCF1DD;
+    --green: #2F855A;
+    --green-bg: #E4F3EA;
+    --red: #C53030;
+    --red-bg: #FBE8E8;
+    --blue: #3B6E91;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-space);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom barcode visual */
+.barcode-strip {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+}
+
+.barcode-strip span {
+  display: block;
+  background-color: currentColor;
+  width: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4D0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A8A2;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
