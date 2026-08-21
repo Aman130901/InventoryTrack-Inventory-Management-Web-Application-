@@ -41,7 +41,7 @@ InventoryTrack/
 
 1. Clone the Repository
 
-git clone https://github.com/YOUR-USERNAME/InventoryTrack.git
+git clone https://github.com/Aman130901/InventoryTrack-Inventory-Management-Web-Application-.git
 cd InventoryTrack
 
 2. Install Dependencies
