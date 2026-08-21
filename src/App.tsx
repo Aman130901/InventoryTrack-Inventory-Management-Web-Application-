@@ -143,6 +143,7 @@ export default function App() {
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isScannerModalOpen, setIsScannerModalOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [productFormModal, setProductFormModal] = useState<{ isOpen: boolean; product: Product | null }>({
     isOpen: false,
     product: null,
@@ -333,6 +334,24 @@ export default function App() {
     setCurrentPage('inventory');
   };
 
+  const touchStartX = React.useRef<number>(0);
+  const touchStartY = React.useRef<number>(0);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = Math.abs(e.changedTouches[0].clientY - touchStartY.current);
+
+    // Only open if the touch started near the left edge (e.g. within 50px) and swiped right
+    if (touchStartX.current <= 50 && deltaX > 40 && deltaY < 100) {
+      setIsMobileSidebarOpen(true);
+    }
+  };
+
   // If user is not authenticated (or has signed out), render the dedicated AuthPage
   if (!currentUser) {
     return (
@@ -349,9 +368,15 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen bg-[#F2F2EE] text-[#14213D] font-sans antialiased overflow-hidden selection:bg-[#E8A33D] selection:text-[#14213D]">
+    <div 
+      className="flex h-screen bg-[#F2F2EE] text-[#14213D] font-sans antialiased overflow-hidden selection:bg-[#E8A33D] selection:text-[#14213D]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Left Sidebar Navigation */}
       <Sidebar
+        isMobileOpen={isMobileSidebarOpen}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
         currentPage={currentPage}
         onNavigate={handleNavigate}
         user={currentUser}
@@ -368,6 +393,7 @@ export default function App() {
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Top Bar with Search, Warehouse Selector, Barcode trigger, Profile & Navigation */}
         <TopBar
+          onToggleMobileSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
           title={getPageTitle(currentPage)}
           subtitle={getPageSubtitle(currentPage)}
           searchQuery={searchQuery}
@@ -419,7 +445,8 @@ export default function App() {
               selectedWarehouse={selectedWarehouse}
               onOpenProductDetail={setDetailProduct}
               onEditProduct={(product) => setProductFormModal({ isOpen: true, product })}
-              onAdjustStock={(product, type) => setStockAdjustModal({ isOpen: true, product, type })}
+              onDeleteProduct={(product) => handleDeleteProduct(product.id, product.name)}
+              onQuickAdjust={(product, type) => setStockAdjustModal({ isOpen: true, product, type })}
               onNewProduct={() => setProductFormModal({ isOpen: true, product: null })}
               onOpenScanner={() => setIsScannerModalOpen(true)}
             />
@@ -429,10 +456,11 @@ export default function App() {
           {currentPage === 'alerts' && (
             <StockAlertsView
               products={products}
+              suppliers={suppliers}
+              selectedWarehouse={selectedWarehouse}
               onOpenProductDetail={setDetailProduct}
               onQuickReorder={handleQuickReorderFromDetailOrAlert}
               onBatchReorder={handleBatchReorderFromAlerts}
-              onAdjustStock={(product, type) => setStockAdjustModal({ isOpen: true, product, type })}
             />
           )}
 
@@ -440,14 +468,9 @@ export default function App() {
           {currentPage === 'suppliers' && (
             <SuppliersView
               suppliers={suppliers}
-              products={products}
-              onNewSupplier={async (sup) => {
+              onAddSupplier={async (sup) => {
                 await addSupplier(sup);
                 showToast(`Added supplier ${sup.name}`);
-              }}
-              onQuickOrder={(supplier) => {
-                setCurrentPage('orders');
-                showToast(`Creating order for ${supplier.name}`);
               }}
             />
           )}
@@ -455,9 +478,10 @@ export default function App() {
           {/* Purchase Orders & Inbound Freight Tab */}
           {currentPage === 'orders' && (
             <PurchaseOrdersView
-              purchaseOrders={purchaseOrders}
+              orders={purchaseOrders}
               suppliers={suppliers}
               products={products}
+              selectedWarehouse={selectedWarehouse}
               prefilledProduct={poPrefilledProduct}
               onCreateOrder={async (order) => {
                 await createPurchaseOrder(order, currentUser || undefined);
@@ -500,17 +524,17 @@ export default function App() {
           product={detailProduct}
           supplier={suppliers.find(s => s.id === detailProduct.supplierId)}
           onClose={() => setDetailProduct(null)}
-          onEdit={() => {
-            setProductFormModal({ isOpen: true, product: detailProduct });
+          onEdit={(prod) => {
+            setProductFormModal({ isOpen: true, product: prod });
             setDetailProduct(null);
           }}
-          onDelete={() => handleDeleteProduct(detailProduct.id, detailProduct.name)}
-          onAdjustStock={(type) => {
-            setStockAdjustModal({ isOpen: true, product: detailProduct, type });
+          onQuickAdjust={(prod, type) => {
+            setStockAdjustModal({ isOpen: true, product: prod, type });
             setDetailProduct(null);
           }}
-          onQuickReorder={() => {
-            handleQuickReorderFromDetailOrAlert(detailProduct);
+          onCreatePO={(prod) => {
+            setPoPrefilledProduct(prod);
+            setCurrentPage('orders');
             setDetailProduct(null);
           }}
         />

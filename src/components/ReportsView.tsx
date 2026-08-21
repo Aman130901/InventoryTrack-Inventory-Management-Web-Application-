@@ -237,7 +237,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             Warehouse 01 Fast Movers
           </span>
         </div>
-        <table className="w-full text-left text-xs border-collapse">
+        <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
           <thead>
             <tr className="border-b border-[#E7E5DE] bg-[#FAFAF7] text-[11px] uppercase tracking-wider text-[#5B6472]">
               <th className="py-2.5 px-5 font-semibold">SKU / Product</th>
@@ -271,6 +272,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             ))}
           </tbody>
         </table>
+            </div>
       </div>
     </div>
   );

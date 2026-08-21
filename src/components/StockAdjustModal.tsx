@@ -53,8 +53,8 @@ export const StockAdjustModal: React.FC<StockAdjustModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-md shadow-2xl p-6 text-xs space-y-4">
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 pt-16 sm:pt-4 overflow-y-auto">
+      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-md shadow-2xl p-6 text-xs space-y-4 my-4">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[#E7E5DE]">
           <div>

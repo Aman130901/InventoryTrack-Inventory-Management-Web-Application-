@@ -120,8 +120,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade">
-      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 pt-16 sm:pt-4 overflow-y-auto animate-fade">
+      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-4 sm:my-8">
         {/* Modal Topbar */}
         <div className="bg-[#14213D] text-white px-6 py-4 flex items-center justify-between">
           <div>

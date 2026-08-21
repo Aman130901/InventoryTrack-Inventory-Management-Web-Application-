@@ -29,6 +29,8 @@ export type PageView =
   | 'scanner';
 
 interface SidebarProps {
+  isMobileOpen?: boolean;
+  onCloseMobile?: () => void;
   currentPage: PageView;
   onNavigate: (page: PageView) => void;
   user: UserProfile | null;
@@ -42,6 +44,8 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
+  isMobileOpen = false,
+  onCloseMobile,
   currentPage,
   onNavigate,
   user,
@@ -54,12 +58,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isLiveSyncing,
 }) => {
   return (
-    <aside className="w-[240px] flex-shrink-0 bg-[#14213D] text-[#EDEFF5] flex flex-col sticky top-0 h-screen border-r border-white/5 select-none z-20">
+    <>
+      {isMobileOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden animate-fade"
+          onClick={onCloseMobile}
+        />
+      )}
+      <aside className={`fixed inset-y-0 left-0 z-50 w-[260px] md:w-[240px] flex-shrink-0 bg-[#14213D] text-[#EDEFF5] flex flex-col h-screen border-r border-white/5 select-none transform transition-transform duration-300 ease-in-out ${isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"} md:static md:translate-x-0`}>
       {/* Brand Header */}
       <div className="flex items-center justify-between p-5 border-b border-white/8">
         <div 
           className="flex items-center gap-2.5 cursor-pointer"
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => { onNavigate('dashboard'); onCloseMobile?.(); }}
         >
           <BarcodeVisual code="INV-TRK" height={22} color="#E8A33D" />
           <div className="font-display font-bold text-base tracking-tight text-white">
@@ -87,7 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
         
         <button
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => { onNavigate('dashboard'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'dashboard'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -101,7 +112,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('alerts')}
+          onClick={() => { onNavigate('alerts'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'alerts'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -120,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('reports')}
+          onClick={() => { onNavigate('reports'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'reports'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -139,7 +150,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <button
-          onClick={() => onNavigate('inventory')}
+          onClick={() => { onNavigate('inventory'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'inventory'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -153,7 +164,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('addproduct')}
+          onClick={() => { onNavigate('addproduct'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'addproduct'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -167,7 +178,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('categories')}
+          onClick={() => { onNavigate('categories'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'categories'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -186,7 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <button
-          onClick={() => onNavigate('suppliers')}
+          onClick={() => { onNavigate('suppliers'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'suppliers'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -203,7 +214,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('orders')}
+          onClick={() => { onNavigate('orders'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'orders'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -222,7 +233,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <button
-          onClick={() => onNavigate('scanner')}
+          onClick={() => { onNavigate('scanner'); onCloseMobile?.(); }}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
             currentPage === 'scanner'
               ? 'bg-[#1D2E52] text-white shadow-[inset_3px_0_0_#E8A33D]'
@@ -296,5 +307,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
     </aside>
+  
+    </>
   );
 };

@@ -58,17 +58,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade">
-      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 pt-16 sm:pt-4 overflow-y-auto animate-fade">
+      <div className="bg-white border border-[#E7E5DE] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden my-4 sm:my-8">
         {/* Modal Topbar */}
-        <div className="bg-[#14213D] text-white px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <BarcodeVisual code={product.sku} height={20} color="#E8A33D" />
-            <div>
-              <h2 className="font-display font-bold text-lg leading-tight text-white">
+        <div className="bg-[#14213D] text-white px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
+            <div className="hidden sm:block flex-shrink-0">
+              <BarcodeVisual code={product.sku} height={20} color="#E8A33D" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display font-bold text-base sm:text-lg leading-snug text-white break-words">
                 {product.name}
               </h2>
-              <div className="text-xs text-[#B9C0D2] font-mono flex items-center gap-2 mt-0.5">
+              <div className="text-[11px] sm:text-xs text-[#B9C0D2] font-mono flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5">
                 <span>SKU: {product.sku}</span>
                 <span>·</span>
                 <span>{product.category}</span>

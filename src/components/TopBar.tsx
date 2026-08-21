@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { 
+import {
+  Menu, 
   Search, 
   Plus, 
   Scan, 
@@ -15,6 +16,7 @@ import type { PageView } from './Sidebar';
 import type { UserProfile } from '../types';
 
 interface TopBarProps {
+  onToggleMobileSidebar?: () => void;
   title: string;
   subtitle?: string;
   searchQuery: string;
@@ -31,6 +33,7 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
+  onToggleMobileSidebar,
   title,
   subtitle,
   searchQuery,
@@ -49,6 +52,15 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="sticky top-0 z-10 bg-white border-b border-[#E7E5DE] px-4 sm:px-7 py-3 flex items-center justify-between gap-3 select-none">
+      {/* Mobile Sidebar Toggle */}
+      <button
+        onClick={onToggleMobileSidebar}
+        className="md:hidden p-2 text-[#14213D] hover:bg-[#FAFAF7] rounded-lg border border-[#E7E5DE] flex-shrink-0 cursor-pointer"
+        title="Toggle mobile menu"
+      >
+        <Menu className="w-5 h-5 text-[#14213D]" />
+      </button>
+
       {/* Page Title & Subtitle */}
       <div className="min-w-0">
         <h1 className="font-display text-lg sm:text-xl font-bold text-[#14213D] leading-tight truncate">

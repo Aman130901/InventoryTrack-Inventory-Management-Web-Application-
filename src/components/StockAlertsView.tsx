@@ -168,9 +168,7 @@ export const StockAlertsView: React.FC<StockAlertsViewProps> = ({
                 <div
                   className="w-1.5 h-10 rounded-full flex-shrink-0"
                   style={{
-                    backgroundColor: isOutOfStock 
-                      ? '#8A93A3' 
-                      : isCritical 
+                    backgroundColor: isOutOfStock || isCritical 
                       ? '#C53030' 
                       : '#E8A33D',
                   }}
